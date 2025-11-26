@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Translate between Gen-Z casual language and professional business communication instantly">
+  <title>Professionalize.me - Gen-Z Email Translator</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#4338ca',
+            'secondary': '#a3e635',
+            'genz': '#facc15',
+          },
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Inline Custom Styles -->
+  <style>
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .spinner {
+      border: 3px solid #e5e7eb;
+      border-top-color: #4338ca;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.3s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-10 bg-white/95 backdrop-blur-sm shadow-md py-4 px-6 border-b border-indigo-100">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-extrabold text-indigo-700 flex items-center">
+        Professionalize.<span class="text-lime-500">me</span>
+        <svg class="w-6 h-6 ml-2 transform rotate-180 text-lime-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+        </svg>
+      </h1>
+      <div class="flex items-center space-x-4">
+        <button id="settings-btn" class="p-2 rounded-full text-indigo-600 hover:bg-indigo-100 transition-colors" title="Settings">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-gray-900">API Settings</h2>
+        <button id="close-settings-btn" class="p-1 rounded-lg hover:bg-gray-100">
+          <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label for="api-key-input" class="block text-sm font-medium text-gray-700 mb-2">
+            Gemini API Key
+          </label>
+          <input 
+            type="password" 
+            id="api-key-input" 
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+            placeholder="Enter your Gemini API key"
+          >
+          <p class="mt-2 text-sm text-gray-500">
+            Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank" class="text-primary hover:underline">Google AI Studio</a>
+          </p>
+        </div>
+        <button id="save-api-key-btn" class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-indigo-800 transition-colors font-medium">
+          Save API Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Banner -->
+  <div id="error-banner" class="hidden">
+    <div class="max-w-6xl mx-auto px-4 md:px-8 pt-4">
+      <div class="mb-4 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-lg flex justify-between items-center shadow-md">
+        <div class="flex items-center">
+          <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path>
+          </svg>
+          <p class="font-medium" id="error-message"></p>
+        </div>
+        <button id="close-error-btn" class="text-red-500 hover:text-red-700">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto p-4 md:p-8">
+    
+    <!-- Controls Bar -->
+    <div class="mb-8">
+      <div class="w-full flex flex-col items-center justify-center p-4 space-y-4 md:space-y-0 md:flex-row md:space-x-4 bg-white rounded-xl shadow-lg">
+        
+        <!-- Direction Toggle -->
+        <div class="w-full md:w-3/5">
+          <div class="flex w-full rounded-xl shadow-inner overflow-hidden border border-gray-200/50">
+            <button 
+              id="dir-genz-to-pro" 
+              class="flex-1 text-center py-3 font-semibold transition-colors duration-300 bg-indigo-600 text-white rounded-r-none"
+            >
+              Gen-Z → Professional
+            </button>
+            <button 
+              id="dir-pro-to-genz" 
+              class="flex-1 text-center py-3 font-semibold transition-colors duration-300 bg-gray-100 text-gray-500 hover:bg-gray-200 rounded-l-none"
+            >
+              Professional → Gen-Z
+            </button>
+          </div>
+        </div>
+
+        <!-- Tone Selector -->
+        <div class="w-full md:w-1/5">
+          <div class="flex flex-col space-y-2">
+            <label for="tone-select" class="text-sm font-medium text-gray-600 flex items-center">
+              <svg class="w-4 h-4 mr-1 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              Select Tone
+            </label>
+            <div class="relative">
+              <select 
+                id="tone-select" 
+                class="w-full appearance-none rounded-xl border border-gray-300 py-2 pl-4 pr-10 text-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow shadow-md"
+              >
+                <option value="Chill">Chill</option>
+                <option value="Slightly Formal" selected>Slightly Formal</option>
+                <option value="Corporate Jargon">Corporate Jargon</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="w-full md:w-1/5 flex justify-center">
+          <button 
+            id="swap-btn" 
+            class="p-3 rounded-full shadow-lg transition-all duration-200 bg-indigo-500 text-white hover:bg-indigo-600 active:scale-95 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+            disabled
+            title="Swap Input and Output"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Translation Panels -->
+    <div class="grid md:grid-cols-2 gap-8">
+      
+      <!-- Input Panel -->
+      <div class="relative flex flex-col h-full rounded-xl shadow-xl transition-shadow bg-indigo-50 border-indigo-200 p-6">
+        <h2 class="text-xl font-bold mb-4 flex items-center text-indigo-800" id="input-label-header">
+          Input Text
+          <span class="ml-2 text-xs font-medium px-2 py-1 rounded-full bg-lime-400 text-indigo-900" id="input-direction-badge">Gen-Z</span>
+        </h2>
+        <textarea 
+          id="input-text" 
+          class="flex-grow resize-none p-4 rounded-lg border-2 border-indigo-300 focus:border-indigo-500 focus:ring-indigo-500 transition-colors shadow-inner text-gray-800"
+          style="min-height: 300px"
+          placeholder="Type your chill message here (e.g., 'need the doc asap, thx')"
+          maxlength="5000"
+        ></textarea>
+        <div class="mt-2 flex justify-between items-center">
+          <span id="char-count" class="text-sm text-gray-500">0 / 5000</span>
+        </div>
+        <button 
+          id="translate-btn" 
+          class="mt-4 px-6 py-3 rounded-xl shadow-xl flex items-center justify-center font-bold transition-all duration-200 bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 disabled:bg-gray-400 disabled:text-gray-600 disabled:cursor-not-allowed"
+        >
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+          <span id="translate-btn-text">Translate Email</span>
+        </button>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="relative flex flex-col h-full rounded-xl shadow-xl transition-shadow bg-white border-gray-200 p-6">
+        <h2 class="text-xl font-bold mb-4 flex items-center text-gray-900" id="output-label-header">
+          Translated Output
+          <span class="ml-2 text-xs font-medium px-2 py-1 rounded-full bg-indigo-600 text-white" id="output-direction-badge">Professional</span>
+        </h2>
+        <div class="flex-grow p-4 rounded-lg border-2 transition-colors border-dashed border-gray-300 text-gray-500 overflow-auto whitespace-pre-wrap relative" style="min-height: 300px" id="output-container">
+          <div id="output-text-display" class="h-full">The professionalized or casual version will appear here.</div>
+          <div id="loading-spinner" class="hidden absolute inset-0 flex justify-center items-center bg-gray-50 bg-opacity-90 rounded-lg">
+            <div class="flex items-center text-indigo-500">
+              <div class="spinner mr-2"></div>
+              <span>Analyzing and Translating...</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 flex justify-between items-center">
+          <button 
+            id="copy-btn" 
+            class="px-4 py-2 rounded-xl shadow-md flex items-center transition-all duration-200 bg-lime-400 text-indigo-900 hover:bg-lime-500 active:scale-95 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+            disabled
+          >
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span id="copy-btn-text">Copy Result</span>
+          </button>
+          <span class="text-sm text-gray-500" id="output-char-count">0 characters</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- JavaScript -->
+  <script>
+    // Application State
+    const state = {
+      inputText: '',
+      outputText: '',
+      direction: 'genz-to-professional',
+      apiKey: localStorage.getItem('gemini-api-key') || '',
+      selectedTone: 'Slightly Formal',
+      isLoading: false,
+      error: null,
+      showSettings: false
+    };
+
+    // DOM Elements
+    const elements = {
+      inputText: document.getElementById('input-text'),
+      outputTextDisplay: document.getElementById('output-text-display'),
+      outputContainer: document.getElementById('output-container'),
+      inputLabelHeader: document.getElementById('input-label-header'),
+      outputLabelHeader: document.getElementById('output-label-header'),
+      inputDirectionBadge: document.getElementById('input-direction-badge'),
+      outputDirectionBadge: document.getElementById('output-direction-badge'),
+      charCount: document.getElementById('char-count'),
+      outputCharCount: document.getElementById('output-char-count'),
+      translateBtn: document.getElementById('translate-btn'),
+      translateBtnText: document.getElementById('translate-btn-text'),
+      swapBtn: document.getElementById('swap-btn'),
+      copyBtn: document.getElementById('copy-btn'),
+      copyBtnText: document.getElementById('copy-btn-text'),
+      toneSelect: document.getElementById('tone-select'),
+      dirGenzToPro: document.getElementById('dir-genz-to-pro'),
+      dirProToGenz: document.getElementById('dir-pro-to-genz'),
+      settingsBtn: document.getElementById('settings-btn'),
+      settingsModal: document.getElementById('settings-modal'),
+      closeSettingsBtn: document.getElementById('close-settings-btn'),
+      apiKeyInput: document.getElementById('api-key-input'),
+      saveApiKeyBtn: document.getElementById('save-api-key-btn'),
+      errorBanner: document.getElementById('error-banner'),
+      errorMessage: document.getElementById('error-message'),
+      closeErrorBtn: document.getElementById('close-error-btn'),
+      loadingSpinner: document.getElementById('loading-spinner')
+    };
+
+    // State Management
+    function updateState(updates) {
+      Object.assign(state, updates);
+      syncUIWithState();
+    }
+
+    function syncUIWithState() {
+      updateButtonState();
+      updateOutputDisplay();
+      updateErrorDisplay();
+      updateLabels();
+      updateToneOptions();
+      updateCharCount();
+    }
+
+    // Initialize
+    function init() {
+      // Load API key if exists
+      if (state.apiKey) {
+        elements.apiKeyInput.value = state.apiKey;
+      }
+
+      // Event Listeners
+      elements.inputText.addEventListener('input', (e) => {
+        updateState({ inputText: e.target.value });
+      });
+
+      elements.toneSelect.addEventListener('change', (e) => {
+        updateState({ selectedTone: e.target.value });
+      });
+
+      elements.dirGenzToPro.addEventListener('click', () => {
+        updateDirection('genz-to-professional');
+      });
+
+      elements.dirProToGenz.addEventListener('click', () => {
+        updateDirection('professional-to-genz');
+      });
+
+      elements.translateBtn.addEventListener('click', handleTranslation);
+      elements.swapBtn.addEventListener('click', swapInputOutput);
+      elements.copyBtn.addEventListener('click', copyToClipboard);
+
+      elements.settingsBtn.addEventListener('click', () => {
+        elements.settingsModal.classList.remove('hidden');
+      });
+
+      elements.closeSettingsBtn.addEventListener('click', () => {
+        elements.settingsModal.classList.add('hidden');
+      });
+
+      elements.settingsModal.addEventListener('click', (e) => {
+        if (e.target === elements.settingsModal) {
+          elements.settingsModal.classList.add('hidden');
+        }
+      });
+
+      elements.saveApiKeyBtn.addEventListener('click', () => {
+        const apiKey = elements.apiKeyInput.value.trim();
+        if (apiKey) {
+          localStorage.setItem('gemini-api-key', apiKey);
+          updateState({ apiKey });
+          elements.settingsModal.classList.add('hidden');
+        }
+      });
+
+      elements.closeErrorBtn.addEventListener('click', () => {
+        updateState({ error: null });
+      });
+
+      // Enter key to translate
+      elements.inputText.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.ctrlKey && !elements.translateBtn.disabled) {
+          handleTranslation();
+        }
+      });
+
+      // Initial sync
+      syncUIWithState();
+    }
+
+    // Direction Management
+    function updateDirection(newDirection) {
+      updateState({ 
+        direction: newDirection,
+        selectedTone: getDefaultTone(newDirection)
+      });
+    }
+
+    function getDefaultTone(direction) {
+      return direction === 'genz-to-professional' ? 'Slightly Formal' : 'Casual';
+    }
+
+    function updateLabels() {
+      if (state.direction === 'genz-to-professional') {
+        elements.inputDirectionBadge.textContent = 'Gen-Z';
+        elements.outputDirectionBadge.textContent = 'Professional';
+        elements.inputText.placeholder = "Type your chill message here (e.g., 'need the doc asap, thx')";
+        
+        elements.dirGenzToPro.classList.add('bg-indigo-600', 'text-white');
+        elements.dirGenzToPro.classList.remove('bg-gray-100', 'text-gray-500', 'hover:bg-gray-200');
+        elements.dirProToGenz.classList.remove('bg-lime-400', 'text-indigo-900');
+        elements.dirProToGenz.classList.add('bg-gray-100', 'text-gray-500', 'hover:bg-gray-200');
+      } else {
+        elements.inputDirectionBadge.textContent = 'Professional';
+        elements.outputDirectionBadge.textContent = 'Gen-Z';
+        elements.inputText.placeholder = "Type your formal email here (e.g., 'Please submit the report by EOD.')";
+        
+        elements.dirProToGenz.classList.add('bg-lime-400', 'text-indigo-900');
+        elements.dirProToGenz.classList.remove('bg-gray-100', 'text-gray-500', 'hover:bg-gray-200');
+        elements.dirGenzToPro.classList.remove('bg-indigo-600', 'text-white');
+        elements.dirGenzToPro.classList.add('bg-gray-100', 'text-gray-500', 'hover:bg-gray-200');
+      }
+    }
+
+    function updateToneOptions() {
+      const tones = state.direction === 'genz-to-professional'
+        ? ['Chill', 'Slightly Formal', 'Corporate Jargon']
+        : ['Casual', 'Very Chill', 'Meme-Speak'];
+      
+      elements.toneSelect.innerHTML = tones.map(tone => 
+        `<option value="${tone}" ${tone === state.selectedTone ? 'selected' : ''}>${tone}</option>`
+      ).join('');
+    }
+
+    function updateCharCount() {
+      const count = state.inputText.length;
+      elements.charCount.textContent = `${count} / 5000`;
+      
+      if (count > 4500) {
+        elements.charCount.classList.add('text-orange-500', 'font-semibold');
+      } else {
+        elements.charCount.classList.remove('text-orange-500', 'font-semibold');
+      }
+      
+      if (count >= 5000) {
+        elements.charCount.classList.add('text-red-500');
+        elements.charCount.classList.remove('text-orange-500');
+      }
+    }
+
+    // Validation
+    function validateInput(text) {
+      if (!text || text.trim().length === 0) {
+        return { valid: false, error: 'Please enter some text to translate.' };
+      }
+      if (text.length > 5000) {
+        return { valid: false, error: 'Text exceeds 5000 character limit. Please shorten your input.' };
+      }
+      return { valid: true };
+    }
+
+    function validateApiKey(key) {
+      if (!key || key.trim().length === 0) {
+        return { valid: false, error: 'Please provide your Gemini API key in settings to use the translator.' };
+      }
+      if (key.length < 20) {
+        return { valid: false, error: 'API key appears to be invalid. Please check your key in settings.' };
+      }
+      return { valid: true };
+    }
+
+    // Button State Management
+    function updateButtonState() {
+      const inputValid = validateInput(state.inputText).valid;
+      const keyValid = validateApiKey(state.apiKey).valid;
+      const canTranslate = inputValid && keyValid && !state.isLoading;
+      
+      elements.translateBtn.disabled = !canTranslate;
+      
+      const hasOutput = state.outputText && state.outputText.trim().length > 0;
+      elements.swapBtn.disabled = !hasOutput || state.isLoading;
+      elements.copyBtn.disabled = !hasOutput;
+    }
+
+    // API Prompt Construction
+    function constructPrompt(inputText, direction, tone) {
+      const prompts = {
+        'genz-to-professional': {
+          'Chill': 'Convert this casual Gen-Z text into professional business language with a relaxed but appropriate tone. Remove slang, emojis, and casual grammar while maintaining a friendly professional voice.',
+          'Slightly Formal': 'Convert this casual Gen-Z text into professional business language. Remove slang, emojis, and casual grammar. Use proper punctuation and formal vocabulary while maintaining the core meaning.',
+          'Corporate Jargon': 'Convert this casual Gen-Z text into highly formal corporate language. Use business jargon, formal vocabulary, and corporate speak. Make it sound like a C-suite executive wrote it.'
+        },
+        'professional-to-genz': {
+          'Casual': 'Convert this professional text into casual Gen-Z language. Add some slang and informal grammar while keeping it readable and maintaining the core message.',
+          'Very Chill': 'Convert this professional text into very casual Gen-Z language. Use lots of slang, abbreviations, and informal grammar. Make it sound like texting a friend.',
+          'Meme-Speak': 'Convert this professional text into Gen-Z meme language. Use internet slang, meme references, and very casual grammar. Make it funny and relatable.'
+        }
+      };
+      
+      const instruction = prompts[direction][tone] || prompts[direction]['Slightly Formal'] || prompts[direction]['Casual'];
+      
+      return `${instruction}\n\nInput text:\n${inputText}\n\nTranslated version:`;
+    }
+
+    // Gemini API Integration
+    async function callGeminiAPI(prompt, apiKey, retries = 2) {
+      const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent';
+      
+      const requestBody = {
+        contents: [{
+          parts: [{ text: prompt }]
+        }],
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 2048
+        }
+      };
+      
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+          const response = await fetch(`${endpoint}?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(requestBody)
+          });
+          
+          if (!response.ok) {
+            if (response.status === 429) {
+              throw new Error('RATE_LIMIT');
+            }
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error?.message || `API error: ${response.status}`);
+          }
+          
+          const data = await response.json();
+          return extractTextFromResponse(data);
+          
+        } catch (error) {
+          if (attempt === retries) throw error;
+          await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000));
+        }
+      }
+    }
+
+    function extractTextFromResponse(response) {
+      try {
+        const text = response.candidates[0].content.parts[0].text;
+        if (!text) throw new Error('No text in API response');
+        return text.trim();
+      } catch (error) {
+        throw new Error('Invalid response format from API');
+      }
+    }
+
+    // Translation Handler
+    async function handleTranslation() {
+      const inputValidation = validateInput(state.inputText);
+      if (!inputValidation.valid) {
+        updateState({ error: { type: 'empty_input', message: inputValidation.error } });
+        return;
+      }
+      
+      const keyValidation = validateApiKey(state.apiKey);
+      if (!keyValidation.valid) {
+        updateState({ error: { type: 'api_key', message: keyValidation.error } });
+        return;
+      }
+      
+      updateState({ isLoading: true, error: null, outputText: '' });
+      
+      try {
+        const prompt = constructPrompt(state.inputText, state.direction, state.selectedTone);
+        const translatedText = await callGeminiAPI(prompt, state.apiKey);
+        updateState({ outputText: translatedText, isLoading: false });
+      } catch (error) {
+        let errorType = 'api_error';
+        let errorMessage = 'Translation failed. Please try again.';
+        
+        if (error.message === 'RATE_LIMIT') {
+          errorType = 'rate_limit';
+          errorMessage = 'API rate limit reached. Please wait 30 seconds and try again.';
+        } else if (error.message.includes('fetch') || error.message.includes('network') || error.message.includes('Failed to fetch')) {
+          errorType = 'network';
+          errorMessage = 'Unable to connect. Please check your internet connection.';
+        } else if (error.message.includes('API key') || error.message.includes('401') || error.message.includes('403')) {
+          errorType = 'api_key';
+          errorMessage = 'Invalid API key. Please check your key in settings.';
+        } else {
+          errorMessage = `Translation failed: ${error.message}`;
+        }
+        
+        updateState({ isLoading: false, error: { type: errorType, message: errorMessage } });
+      }
+    }
+
+    // UI Update Functions
+    function updateOutputDisplay() {
+      if (state.isLoading) {
+        elements.outputTextDisplay.textContent = '';
+        elements.loadingSpinner.classList.remove('hidden');
+        elements.outputContainer.classList.remove('border-indigo-300', 'bg-gray-50', 'text-gray-800');
+        elements.outputContainer.classList.add('border-dashed', 'border-gray-300', 'text-gray-500');
+        elements.translateBtnText.textContent = 'Translating...';
+      } else {
+        elements.loadingSpinner.classList.add('hidden');
+        elements.translateBtnText.textContent = 'Translate Email';
+        
+        if (state.outputText) {
+          elements.outputTextDisplay.textContent = state.outputText;
+          elements.outputContainer.classList.remove('border-dashed', 'border-gray-300', 'text-gray-500');
+          elements.outputContainer.classList.add('border-indigo-300', 'bg-gray-50', 'text-gray-800');
+          elements.outputCharCount.textContent = `${state.outputText.length} characters`;
+        } else {
+          elements.outputTextDisplay.textContent = 'The professionalized or casual version will appear here.';
+          elements.outputContainer.classList.remove('border-indigo-300', 'bg-gray-50', 'text-gray-800');
+          elements.outputContainer.classList.add('border-dashed', 'border-gray-300', 'text-gray-500');
+          elements.outputCharCount.textContent = '0 characters';
+        }
+      }
+    }
+
+    function updateErrorDisplay() {
+      if (state.error) {
+        elements.errorMessage.textContent = state.error.message;
+        elements.errorBanner.classList.remove('hidden');
+      } else {
+        elements.errorBanner.classList.add('hidden');
+      }
+    }
+
+    // Swap Functionality
+    function swapInputOutput() {
+      if (!state.outputText) return;
+      
+      const newDirection = state.direction === 'genz-to-professional' 
+        ? 'professional-to-genz' 
+        : 'genz-to-professional';
+      
+      updateState({
+        inputText: state.outputText,
+        outputText: state.inputText,
+        direction: newDirection,
+        selectedTone: getDefaultTone(newDirection)
+      });
+      
+      elements.inputText.value = state.inputText;
+      elements.outputTextDisplay.textContent = state.outputText;
+    }
+
+    // Clipboard Copy
+    async function copyToClipboard() {
+      if (!state.outputText) return;
+      
+      try {
+        await navigator.clipboard.writeText(state.outputText);
+        showCopyFeedback();
+      } catch (error) {
+        const textarea = document.createElement('textarea');
+        textarea.value = state.outputText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showCopyFeedback();
+      }
+    }
+
+    function showCopyFeedback() {
+      elements.copyBtnText.textContent = 'Copied!';
+      elements.copyBtn.classList.add('bg-green-600', 'text-white');
+      elements.copyBtn.classList.remove('bg-lime-400', 'text-indigo-900');
+      
+      setTimeout(() => {
+        elements.copyBtnText.textContent = 'Copy Result';
+        elements.copyBtn.classList.remove('bg-green-600', 'text-white');
+        elements.copyBtn.classList.add('bg-lime-400', 'text-indigo-900');
+      }, 2000);
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,77 @@
+================================================================================
+  GITHUB SUBMISSION - COPY & PASTE THESE COMMANDS
+================================================================================
+
+STEP 1: Initialize Git Repository
+----------------------------------
+git init
+
+
+STEP 2: Add All Files (including .kiro directory)
+--------------------------------------------------
+git add .
+
+
+STEP 3: Verify .kiro is included
+---------------------------------
+git status
+
+(Look for .kiro/ in the output - it should be listed!)
+
+
+STEP 4: Create Initial Commit
+------------------------------
+git commit -m "Initial commit: Professionalize.me - Gen-Z Email Translator v2.0.0"
+
+
+STEP 5: Create GitHub Repository
+---------------------------------
+1. Open browser: https://github.com/new
+2. Repository name: professionalize-me
+3. Description: Bidirectional Gen-Z ↔ Professional email translator using Google Gemini AI
+4. Visibility: PUBLIC (IMPORTANT!)
+5. Do NOT check any boxes (no README, no .gitignore, no license)
+6. Click "Create repository"
+
+
+STEP 6: Connect to GitHub (REPLACE YOUR_USERNAME!)
+---------------------------------------------------
+git remote add origin https://github.com/YOUR_USERNAME/professionalize-me.git
+
+(Replace YOUR_USERNAME with your actual GitHub username!)
+
+
+STEP 7: Rename Branch to Main
+------------------------------
+git branch -M main
+
+
+STEP 8: Push to GitHub
+-----------------------
+git push -u origin main
+
+
+STEP 9: Verify on GitHub
+-------------------------
+Open: https://github.com/YOUR_USERNAME/professionalize-me
+
+Check:
+✓ Repository is Public
+✓ .kiro/ folder is visible
+✓ README.md displays on homepage
+✓ Click .kiro/ → specs/ → genz-email-translator/
+✓ All three files are there (requirements.md, design.md, tasks.md)
+
+
+YOUR SUBMISSION URL:
+====================
+https://github.com/YOUR_USERNAME/professionalize-me
+
+================================================================================
+DONE! 🎉
+================================================================================
+
+Need help? Check:
+- GITHUB_SUBMISSION_GUIDE.md (detailed guide)
+- QUICK_GITHUB_SETUP.md (quick reference)
+- SUBMISSION_CHECKLIST.md (verification checklist)
